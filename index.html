@@ -127,6 +127,14 @@ main{padding-block:14px 40px}
 .dd{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
 .dn{min-width:0}
 .dl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+details.offer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px}
+details.offer summary::-webkit-details-marker{display:none}
+details.offer summary>span{display:flex;flex-direction:column}
+details.offer summary .h2{margin-bottom:2px}
+details.offer summary .prod{margin:0;font-size:18px}
+details.offer summary svg{width:22px;height:22px;flex:0 0 auto;color:var(--accent);transition:transform .2s}
+details.offer[open] summary svg{transform:rotate(180deg)}
+details.offer .obody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .why{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--fg);font-size:14px}
 .why b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -248,26 +256,6 @@ function open(id){
     </div>
   </div></div>
   <div class="gut"><div class="wrap">
-    <div class="sec box offer">
-      <div class="h2">Oferta recomendada</div>
-      <div class="prod">${esc(p.offers[0]||"Highlight")}</div>
-      ${p.offers.length>1?`<div class="tags" style="margin:-2px 0 10px">${p.offers.slice(1).map(o=>`<span class="tag">${esc(o)}</span>`).join("")}</div>`:""}
-      <div class="h2" style="margin-top:4px">Por qué</div>
-      <p>${esc(p.op)}</p>
-    </div>
-    ${p.nw?`<div class="sec box news">
-      <div class="h2">Noticia</div>
-      <p>${esc(p.nw.t)}</p>
-      <div class="why"><b>Por qué interesa a CAST</b>${esc(p.nw.w)}</div>
-    </div>`:""}
-    <div class="sec box">
-      <div class="h2">Historial CAST · HubSpot (desde 12/2021)</div>
-      ${p.hs?`<div class="hsst ${p.hs.st}">${esc(HSL[p.hs.st])}</div>
-        ${p.hs.note?`<p class="note" style="margin-top:0">${esc(p.hs.note)}</p>`:""}
-        ${p.hs.won.length?`<div class="hsg">Ganados</div>${p.hs.won.map(dl).join("")}`:""}
-        ${p.hs.lost.length?`<div class="hsg">Perdidos</div>${p.hs.lost.map(dl).join("")}`:""}`
-      :`<p class="note" style="margin-top:0">Sin deals cerrados con esta empresa en HubSpot.</p>`}
-    </div>
     ${p.co?`<div class="sec box">
       <div class="h2">La empresa</div>
       <p>${esc(p.co.txt)}</p>
@@ -279,6 +267,27 @@ function open(id){
       <p>${esc(p.rel)}</p>
       ${p.liNote?`<p class="note">${esc(p.liNote)}</p>`:""}
     </div>
+    <div class="sec box">
+      <div class="h2">Historial CAST · HubSpot (desde 12/2021)</div>
+      ${p.hs?`<div class="hsst ${p.hs.st}">${esc(HSL[p.hs.st])}</div>
+        ${p.hs.note?`<p class="note" style="margin-top:0">${esc(p.hs.note)}</p>`:""}
+        ${p.hs.won.length?`<div class="hsg">Ganados</div>${p.hs.won.map(dl).join("")}`:""}
+        ${p.hs.lost.length?`<div class="hsg">Perdidos</div>${p.hs.lost.map(dl).join("")}`:""}`
+      :`<p class="note" style="margin-top:0">Sin deals cerrados con esta empresa en HubSpot.</p>`}
+    </div>
+    ${p.nw?`<div class="sec box news">
+      <div class="h2">Noticia</div>
+      <p>${esc(p.nw.t)}</p>
+      <div class="why"><b>Por qué interesa a CAST</b>${esc(p.nw.w)}</div>
+    </div>`:""}
+    <details class="sec box offer">
+      <summary><span><span class="h2">Oferta recomendada</span><span class="prod">${esc(p.offers[0]||"Highlight")}</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="obody">
+        ${p.offers.length>1?`<div class="tags" style="margin:0 0 10px">${p.offers.slice(1).map(o=>`<span class="tag">${esc(o)}</span>`).join("")}</div>`:""}
+        <div class="h2" style="margin-top:4px">Por qué</div>
+        <p>${esc(p.op)}</p>
+      </div>
+    </details>
     ${links?`<div class="sec links">${links}</div>`:""}
   </div></div>`;
   sheet.hidden = scrim.hidden = false; sheet.scrollTop = 0;
