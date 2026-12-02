@@ -273,10 +273,6 @@ function open(id){
       <p>${esc(p.rel)}</p>
       ${p.liNote?`<p class="note">${esc(p.liNote)}</p>`:""}
     </div>
-    <div class="sec box">
-      <div class="h2">Puntuación (1–5)</div>
-      <div class="bars">${bars}</div>
-    </div>
     ${links?`<div class="sec links">${links}</div>`:""}
   </div></div>`;
   sheet.hidden = scrim.hidden = false; sheet.scrollTop = 0;
