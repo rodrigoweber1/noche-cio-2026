@@ -93,10 +93,12 @@ main{padding-block:14px 40px}
 .hero{background:var(--navy);color:#fff;border-radius:20px 20px 0 0;padding-block:12px 20px;position:relative}
 .grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 10px}
 .x{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
-.hrow{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;margin-top:10px}
-.hero .av{width:132px;height:132px;font-size:42px;background:rgba(255,255,255,.12);color:#fff;flex:0 0 auto;border:3px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.hbadges{justify-content:center}
-.hero .emp{color:#b9b2ff}
+.hrow{display:flex;gap:14px;align-items:flex-start;margin-top:8px}
+.hero .av{width:112px;height:112px;font-size:36px;background:rgba(255,255,255,.12);color:#fff;flex:0 0 auto;border:3px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero .mid{padding-right:34px}
+.hero .hbadges{margin-top:10px;gap:5px}
+.hero .pill{font-size:11.5px;padding:4px 8px}
+.hero .emp{color:#b9b2ff;white-space:normal}
 .hero .nm{font-size:22px;margin-top:2px}
 .hero .cg{color:#cfd2f5;white-space:normal}
 .hbadges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -246,14 +248,14 @@ function open(id){
       <div class="emp">${esc(p.emp)}</div>
       <div class="nm" id="dName">${esc(p.nom)}</div>
       <div class="cg">${esc(p.cargo)}</div>
+      <div class="hbadges">
+        <span class="pill ${p.lv}">${esc(LV[p.lv])} · ${p.score.toFixed(2).replace(".",",")}</span>
+        <span class="pill">Rep: ${esc(p.rep)}</span>
+        <span class="pill">ICP: ${esc(p.icp)}</span>
+        ${p.ponente?'<span class="pill">Ponente</span>':""}
+        <span class="pill">#${p.p}</span>
+      </div>
     </div></div>
-    <div class="hbadges">
-      <span class="pill ${p.lv}">${esc(LV[p.lv])} · ${p.score.toFixed(2).replace(".",",")}</span>
-      <span class="pill">Rep: ${esc(p.rep)}</span>
-      <span class="pill">ICP: ${esc(p.icp)}</span>
-      ${p.ponente?'<span class="pill">Ponente</span>':""}
-      <span class="pill">Prioridad #${p.p}</span>
-    </div>
   </div></div>
   <div class="gut"><div class="wrap">
     ${p.co?`<div class="sec box">
